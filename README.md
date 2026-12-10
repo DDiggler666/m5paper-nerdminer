@@ -231,3 +231,28 @@ If you would like to contribute and help dev team with this project you can send
 If you want to order a fully assembled Nerdminer you can contribute to my job at 🛒[bitronics.store](https://bitronics.store)🛒
 
 Enjoy
+
+## M5Paper Port (this fork)
+
+This repository includes a custom **M5Stack M5Paper (ESP32 + 4.7" e-ink 960x540)** port focused on a NerdMiner/CYD-style info layout adapted for e-ink.
+
+### Features
+- Landscape 960x540 M5Paper UI (full-width layout)
+- 2 screens (thumbwheel left/right): **Info** and **Hash Graph**
+- Push button: force full e-ink refresh
+- Rolling hashrate graph (in-memory history)
+- Preset pool: `pool.nerdminers.org:3333`
+- Wi-Fi and BTC wallet configured by user via WiFiManager captive portal (`192.168.4.1`)
+
+### M5Paper controls
+- **Dial Left/Right:** switch Info <-> Hash Graph
+- **Push:** force full refresh (ghosting cleanup / repaint)
+- **Long press push:** reset Wi-Fi/config and reboot into setup portal
+
+### Build / flash (PlatformIO)
+```bash
+pio run -e M5Paper
+pio run -e M5Paper -t upload --upload-port /dev/ttyACM0
+```
+
+See `M5PAPER_DEV_NOTES.md` for implementation details and known limitations.

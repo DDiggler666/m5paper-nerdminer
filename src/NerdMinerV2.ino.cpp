@@ -217,11 +217,19 @@ void loop() {
 
 #ifdef M5PAPER
   M5.update();
+  static bool pLongHandled = false;
   if (M5.BtnL.wasPressed() || M5.BtnR.wasPressed()) {
     switchToNextScreen();
   }
-  if (M5.BtnP.wasPressed()) {
-    alternateScreenState(); // force full refresh
+  if (M5.BtnP.pressedFor(3000) && !pLongHandled) {
+    pLongHandled = true;
+    reset_configuration(); // long-press push: reset wifi/config and reboot to portal
+  }
+  if (M5.BtnP.wasReleased()) {
+    if (!pLongHandled) {
+      alternateScreenState(); // short press: force full refresh
+    }
+    pLongHandled = false;
   }
 #endif
 
